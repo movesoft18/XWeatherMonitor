@@ -34,7 +34,7 @@ namespace XWeatherMonitor1.Classes
             try
             {
                 // 1. Проверяем и запрашиваем разрешение
-                var status = await CheckAndRequestLocationPermission();
+                status = await CheckAndRequestLocationPermission();
                 if (status != PermissionStatus.Granted)
                 {
                     return null;
@@ -47,14 +47,7 @@ namespace XWeatherMonitor1.Classes
 
                 var location = await Geolocation.Default.GetLocationAsync(request);
 
-                if (location == null)
-                {
-                    return null;
-                }
-                else
-                {
-                    return location;
-                }
+                return location;
             }
             catch (Exception ex)
             {
