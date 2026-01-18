@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:mapsui="clr-namespace:Mapsui.UI.Maui;assembly=Mapsui.UI.Maui"
+             x:Class="XWeatherMonitor1.MapPage"
+             Title="Выберите место на карте">
+
+    <Grid>
+        <mapsui:MapView x:Name="NativeMapControl"
+                       VerticalOptions="Fill"
+                       HorizontalOptions="Fill" />
+
+        <VerticalStackLayout HorizontalOptions="Center" 
+                            VerticalOptions="Start"
+                            Margin="10"
+                            Padding="0,0,10,10"
+                            Spacing="5">
+
+            <Border BackgroundColor="White"
+                    Stroke="LightGray"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 10"
+                    Padding="10">
+                <Border.Shadow>
+                    <Shadow Brush="Gray"
+                            Offset="5,5"
+                            Opacity="0.5"
+                            Radius="5" />
+                </Border.Shadow>
+
+                <VerticalStackLayout Spacing="5">
+                    <Label x:Name="TitleLabel"
+                           Text="OpenStreetMap Native" 
+                           FontSize="12" 
+                           FontAttributes="Bold" 
+                           TextColor="Black" />
+                    <Label x:Name="CoordinatesLabel" 
+                           Text="Координаты: -" 
+                           FontSize="10" 
+                           TextColor="Gray" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+        <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="End">
+            <Button
+                Text="Выбрать"
+                WidthRequest="256"
+                HeightRequest="32"
+                CornerRadius="20"
+                BackgroundColor="LightBlue"
+                TextColor="Black"
+                BorderColor="Black"
+                BorderWidth="1"
+                Margin="10"
+                Clicked="OnSelectPositionClicked"
+                />
+        </VerticalStackLayout>
+    </Grid>
+
+</ContentPage>
