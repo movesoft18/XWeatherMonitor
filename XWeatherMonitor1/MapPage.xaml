@@ -10,16 +10,28 @@
                        VerticalOptions="Fill"
                        HorizontalOptions="Fill" />
 
-        <VerticalStackLayout HorizontalOptions="Center" 
+        <Grid HorizontalOptions="Fill" 
                             VerticalOptions="Start"
                             Margin="10"
                             Padding="0,0,10,10"
-                            Spacing="5">
+                            >
+            <Button Text="←"
+                    HeightRequest="32"
+                    HorizontalOptions="Start"
+                    CornerRadius="32"
+                    FontAttributes="Bold"
+                    TextColor="Black"
+                    BackgroundColor="White"
+                    BorderColor="Black"
+                    BorderWidth="1"
+                    Clicked="OnBackButtonClicked"
+                />
 
             <Border BackgroundColor="White"
                     Stroke="LightGray"
                     StrokeThickness="1"
                     StrokeShape="RoundRectangle 10"
+                    HorizontalOptions="Center"
                     Padding="10">
                 <Border.Shadow>
                     <Shadow Brush="Gray"
@@ -40,14 +52,14 @@
                            TextColor="Gray" />
                 </VerticalStackLayout>
             </Border>
-        </VerticalStackLayout>
+        </Grid>
         <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="End">
             <Button
                 Text="Выбрать"
                 WidthRequest="256"
                 HeightRequest="32"
                 CornerRadius="20"
-                BackgroundColor="LightBlue"
+                BackgroundColor="White"
                 TextColor="Black"
                 BorderColor="Black"
                 BorderWidth="1"

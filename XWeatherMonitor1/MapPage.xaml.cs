@@ -163,5 +163,11 @@ namespace XWeatherMonitor1
             _tcs.TrySetResult(BackupPosition);
             return base.OnBackButtonPressed();
         }
+
+        private void OnBackButtonClicked(object sender, EventArgs e)
+        {
+            _tcs.TrySetResult(BackupPosition);
+            Navigation.PopAsync();
+        }
     }
 }
